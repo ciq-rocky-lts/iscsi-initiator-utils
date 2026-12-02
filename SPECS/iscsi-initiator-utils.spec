@@ -9,7 +9,7 @@
 Summary:              iSCSI daemon and utility programs
 Name:                 iscsi-initiator-utils
 Version:              6.%{open_iscsi_version}.%{open_iscsi_build}
-Release:              3.git%{shortcommit0}.1%{?dist}.0.1
+Release:              3.git%{shortcommit0}.2%{?dist}.0.1
 License:              GPLv2+
 URL:                  https://github.com/open-iscsi/open-iscsi
 Source0:              https://github.com/open-iscsi/open-iscsi/archive/%{commit0}.tar.gz#/open-iscsi-%{shortcommit0}.tar.gz
@@ -47,6 +47,11 @@ Patch27:              0100-Fix-backport-of-open-iscsi-244-for-selinux-denials.pa
 # CVE-2026-44943 / CVE-2026-44944: iqn_name_valid() input validation +
 # iscsiuio control-socket fd verification fix (upstream commit 668ca1df)
 Patch28:              iscsi-initiator-utils-CVE-2026-44943.patch
+# CVE-2026-18725 / CVE-2026-18726 / CVE-2026-18727 / CVE-2026-18728 -
+# iscsiuio fixes (adapted from https://github.com/open-iscsi/open-iscsi/commit/0bdc1ab6718215e67a4acff1e711fc8c6693cff4.patch;
+# the CVE-2026-18724 idbm portion is not carried: Red Hat mark
+# iscsi-initiator-utils Not affected for CVE-2026-18724)
+Patch29:              iscsi-initiator-utils-6.2.1.4-CVE-2026-18725-18728.patch
 
 BuildRequires:        flex bison doxygen kmod-devel systemd-units
 BuildRequires:        autoconf automake libtool libmount-devel openssl-devel
@@ -310,6 +315,10 @@ fi
 %{python3_sitearch}/*
 
 %changelog
+* Fri Sep 04 2026 Jason Rodriguez <jrodriguez@ciq.com> - 6.2.1.4-3.git2a8f9d8.2.0.1
+- Fix CVE-2026-18725 / CVE-2026-18726 / CVE-2026-18727 / CVE-2026-18728
+- CVE-2026-18724: not affected per Red Hat, idbm fix not carried
+
 * Sun Aug 16 2026 Jason Rodriguez <jrodriguez@ciq.com> - 6.2.1.4-3.git2a8f9d8.1.0.1
 - Fix CVE-2026-44943 / CVE-2026-44944: iqn_name_valid() input validation + iscsiuio control-socket fd verification
 
